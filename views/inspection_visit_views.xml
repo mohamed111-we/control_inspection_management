@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_inspection_visit_list" model="ir.ui.view">
+        <field name="name">inspection.visit.list</field>
+        <field name="model">inspection.visit</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="target_entity"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_inspection_visit_form" model="ir.ui.view">
+        <field name="name">inspection.visit.form</field>
+        <field name="model">inspection.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start_visit"
+                            string="Start Visit"
+                            type="object"
+                            class="btn-primary"
+                            groups="control_inspection_management.group_inspector"
+                            invisible="status in ['in_progress','completed','submitted']"
+                    />
+
+                    <button name="action_end_visit"
+                            string="End Visit"
+                            type="object"
+                            class="btn-primary"
+                            groups="control_inspection_management.group_inspector"
+                            invisible="status != 'in_progress'"
+                    />
+                    <button name="action_submit_visit"
+                            string="Submit Visit"
+                            type="object"
+                            class="btn-primary"
+                            groups="control_inspection_management.group_inspection_manager"
+                            invisible="status != 'completed'"
+                    />
+                    <button name="action_send_email"
+                            string="Send Email"
+                            type="object"
+                            class="btn-primary"
+                            groups="control_inspection_management.group_inspection_manager"
+                            invisible="status not in ['completed', 'submitted']"
+                    />
+                    <button name="action_print_report"
+                            string="Print"
+                            type="object"
+                            class="btn-primary"
+                            invisible="status != 'completed'"
+                            groups="control_inspection_management.group_inspector"
+                    />
+
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group string="Visit Info">
+                        <group>
+                            <field name="target_entity" readonly="status in ['completed','submitted']" required="1"/>
+                        </group>
+                        <group>
+                            <field name="start_date" string="Date" widget="daterange"
+                                   options="{'end_date_field': 'end_date'}"
+                                   readonly="status in ['completed','submitted']" required="1"/>
+                        </group>
+                        <group>
+                            <field name="name" required="1" readonly="1"/>
+                            <field name="is_manager" invisible="1"/>
+
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page string="Inspection items">
+                            <field name="inspection_item_line_ids" readonly="status in ['new','completed','submitted']">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="name"/>
+                                    <field name="response"/>
+                                    <field name="is_mandatory" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Violations">
+                            <field name="violations_lines">
+                                <list>
+                                    <field name="parent_status" column_invisible="1"/>
+                                    <field name="parent_is_manager" column_invisible="1"/>
+                                    <field name="violation_id" widget="many2one"
+                                           readonly="parent_status in ['new','completed','submitted']"/>
+                                    <field name="date" readonly="parent_status in ['new','completed','submitted']"/>
+                                    <field name="violations_status"
+                                           readonly="not (parent_status == 'in_progress' or (parent_is_manager and parent_status in ['completed', 'submitted']))"/>
+                                    <field name="checked_item_id"
+                                           readonly="parent_status in ['new','completed','submitted']"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="parent_status" invisible="1"/>
+                                        <field name="parent_is_manager" invisible="1"/>
+                                        <field name="violation_id" widget="many2one"
+                                               readonly="parent_status in ['new','completed','submitted']"/>
+                                        <field name="date" readonly="parent_status in ['new','completed','submitted']"/>
+                                        <field name="violations_status"
+                                           readonly="not (parent_status == 'in_progress' or (parent_is_manager and parent_status in ['completed', 'submitted']))"/>
+                                        <field name="checked_item_id"
+                                               readonly="parent_status in ['new','completed','submitted']"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Penalties">
+                            <field name="penalty_lines">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="parent_status" column_invisible="1"/>
+                                    <field name="parent_is_manager" column_invisible="1"/>
+                                    <field name="penalties_id"
+                                           readonly="parent_status in ['new','completed','submitted']"/>
+                                    <field name="amount" readonly="parent_status in ['new','completed','submitted']"/>
+                                    <field name="status"
+                                           readonly="not (parent_status == 'in_progress' or (parent_is_manager and parent_status in ['completed', 'submitted']))"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Notes">
+                            <group>
+                                <field name="notes" placeholder="Add your notes about the visit..."
+                                       readonly="status in ['new','completed','submitted']"/>
+                            </group>
+                        </page>
+
+                        <page string="Other information">
+                            <group>
+                                <group>
+                                    <field name="inspection_type_id" widget="many2many_tags"
+                                           readonly="status in ['completed','submitted']" required="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="visit_type"
+                                           readonly="status in ['completed','submitted']" required="1"/>
+                                </group>
+                                <group>
+                                    <field name="inspectors" widget="many2many_tags"
+                                           readonly="status in ['completed','submitted']"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="plan_id" readonly="status in ['completed','submitted']"
+                                       required="visit_type == 'scheduled'"/>
+                                <field name="created_by_recurrence_rule" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Attachments">
+                            <group>
+                                <field name="attachment_ids" widget="many2many_binary"
+                                       readonly="status in ['completed','submitted']"/>
+                            </group>
+                        </page>
+
+                        <page string="Site">
+                            <group>
+                                <group>
+                                    <field name="latitude" required="1" readonly="status in ['completed','submitted']"/>
+                                    <field name="longitude" required="1" readonly="status in ['completed','submitted']"/>
+                                    <field name="location"
+                                                   readonly="status in ['completed','submitted']"
+                                                   widget="geo_pick_inline"
+                                                   options="{'lat_field':'latitude','lng_field':'longitude','text_field':'location'}"/>
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_inspection_visit_calendar" model="ir.ui.view">
+        <field name="name">inspection.visit.calendar</field>
+        <field name="model">inspection.visit</field>
+        <field name="arch" type="xml">
+            <calendar date_start="start_date" date_stop="end_date" color="plan_id">
+                <field name="name"/>
+                <field name="visit_type"/>
+                <field name="inspection_type_id"/>
+                <field name="target_entity"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_inspection_visits" model="ir.actions.act_window">
+        <field name="name">Inspection Visits</field>
+        <field name="res_model">inspection.visit</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+</odoo>

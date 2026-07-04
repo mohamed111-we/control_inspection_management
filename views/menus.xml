@@ -1,0 +1,97 @@
+<odoo>
+    <data>
+        <!-- Main Menu (Inspection & Supervision Root Menu) -->
+        <menuitem id="menu_control_inspection_management"
+                  name="Inspection &amp; Supervision"
+                  web_icon="control_inspection_management,static/description/icon.png"
+                  sequence="10"/>
+
+        <!-- Sub Menu: Configuration (Under Inspection & Supervision) -->
+        <menuitem id="menu_inspection_configuration"
+                  name="Configuration"
+                  parent="menu_control_inspection_management"
+                  sequence="10"/>
+
+        <!-- Sub Menu: Inspectors -->
+        <menuitem id="menu_inspectors"
+                  name="Inspectors"
+                  parent="menu_inspection_configuration"
+                  action="action_inspectors"
+                  sequence="1"/>
+
+        <!-- Sub Menu: Violations -->
+        <menuitem id="menu_violations"
+                  name="Violations"
+                  parent="menu_inspection_configuration"
+                  action="action_violations"
+                  sequence="2"/>
+
+        <!-- Sub Menu: Penalties -->
+        <menuitem id="menu_penalties"
+                  name="Penalties"
+                  parent="menu_inspection_configuration"
+                  action="action_penalties"
+                  sequence="3"/>
+
+        <!-- Sub Menu: Inspection Types -->
+        <menuitem id="menu_inspection_types"
+                  name="Inspection Types"
+                  parent="menu_inspection_configuration"
+                  action="action_inspection_types"
+                  sequence="4"/>
+
+        <!-- Main Sub Menu: Plans & Visits (Under Inspection & Supervision) -->
+        <menuitem id="menu_inspection_plans_visits"
+                  name="Plans &amp; Visits"
+                  parent="menu_control_inspection_management"
+                  sequence="-1"/>
+
+        <!-- Sub Menu: Inspection Plans -->
+        <menuitem id="menu_inspection_plans"
+                  name="Inspection Plans"
+                  parent="menu_inspection_plans_visits"
+                  groups="control_inspection_management.group_inspection_manager,base.group_erp_manager"
+                  action="action_inspection_plans"
+                  sequence="1"/>
+
+        <!-- Sub Menu: Inspection Visits -->
+        <menuitem id="menu_inspection_visits"
+                  name="Inspection Visits"
+                  parent="menu_inspection_plans_visits"
+                  groups="control_inspection_management.group_inspection_manager,base.group_erp_manager"
+                  action="action_inspection_visits"
+                  sequence="2"/>
+
+        <!-- Sub Menu: Inspection Manager Review (Visible for Managers Only) -->
+        <menuitem id="menu_inspection_manager_review"
+                  name="Inspection Manager review"
+                  parent="menu_control_inspection_management"
+                  action="action_inspection_visits_manager_review"
+                  groups="control_inspection_management.group_inspection_manager"
+                  sequence="20"/>
+
+        <!-- Sub Menu: Report Template (Visible for Managers Only) -->
+        <menuitem id="menu_report_template"
+                  name="Report Template"
+                  parent="menu_inspection_configuration"
+                  action="action_visit_report_template"
+                  groups="control_inspection_management.group_inspection_manager"
+                  sequence="5"/>
+
+        <!-- Sub Menu: Resource Categories -->
+        <menuitem id="menu_inspection_resource_category"
+                  name="Resource Categories"
+                  groups="control_inspection_management.group_inspection_manager"
+                  parent="menu_inspection_configuration"
+                  action="action_inspection_resource_category"
+                  sequence="6"/>
+
+        <!-- Sub Menu: Inspection Resources -->
+        <menuitem id="menu_action_inspection_resource"
+                  name="Inspection Resources"
+                  parent="menu_inspection_configuration"
+                  action="action_inspection_resource"
+                  groups="control_inspection_management.group_inspection_manager,base.group_erp_manager"
+                  sequence="7"/>
+    </data>
+</odoo>

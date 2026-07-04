@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_inspection_plan_list" model="ir.ui.view">
+        <field name="name">inspection.plan.list</field>
+        <field name="model">inspection.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_inspection_plan_form" model="ir.ui.view">
+        <field name="name">inspection.plan.form</field>
+        <field name="model">inspection.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div name="button_box" position="inside">
+                        <button name="action_view_visits" type="object"
+                                class="oe_stat_button" icon="fa-list"
+                                invisible="visits_count == 0">
+                            <field name="visits_count" widget="statinfo" string="Visits"/>
+                        </button>
+                        <button name="action_view_recurring_visits" type="object"
+                                class="oe_stat_button" icon="fa-repeat"
+                                invisible="recurring_visits_count == 0">
+                            <field name="recurring_visits_count" widget="statinfo" string="Recurring Visits"/>
+                        </button>
+
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                        </group>
+                        <group>
+                            <field name="start_date" string="Date" widget="daterange"
+                                   options="{'end_date_field': 'end_date'}" required="1"/>
+                        </group>
+                        <group>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <group>
+                                <group>
+                                    <field name="description" required="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Planned Visits">
+                            <field name="planned_visits_ids"  context="{'default_visit_type': 'scheduled'}">
+                                <list>
+                                    <field name="target_entity"/>
+                                    <field name="name"/>
+                                    <field name="inspectors" widget="many2many_tags"/>
+                                    <field name="visit_type"/>
+                                    <field name="location" optional="hide"/>
+                                    <field name="start_date"/>
+                                    <field name="inspection_type_id" widget="many2many_tags"/>
+                                    <field name="end_date"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="target_entity" required="1"/>
+                                            <field name="name"/>
+                                            <field name="inspectors" widget="many2many_tags" required="1"/>
+                                            <field name="visit_type" readonly="1"/>
+                                            <field name="start_date" required="1"/>
+                                            <field name="end_date" required="1"/>
+                                            <field name="inspection_type_id" widget="many2many_tags" required="1"/>
+                                            <field name="attachment_ids" widget="many2many_binary"/>
+                                            <field name="is_recurring" widget="boolean_toggle"/>
+                                        </group>
+                                        <group string="Site">
+                                            <field name="latitude" required="1"/>
+                                            <field name="longitude" required="1"/>
+                                            <field name="location"
+                                                   widget="geo_pick_inline"
+                                                   options="{'lat_field':'latitude','lng_field':'longitude','text_field':'location'}"/>
+                                        </group>
+                                    </group>
+                                    <notebook>
+                                        <page string="Recurrence Rule Configuration">
+                                            <group string="Recurrence Rule"
+                                                   invisible="is_recurring == False">
+
+                                                <group>
+                                                    <field name="frequency_type" required="is_recurring == True"/>
+                                                </group>
+
+                                                <group>
+                                                    <field name="interval" required="is_recurring == True"/>
+                                                </group>
+
+                                                <group>
+                                                    <group string="Recurrence Details"
+                                                           invisible="frequency_type != 'monthly'">
+                                                        <field name="day_of_the_month"
+                                                               required="frequency_type == 'monthly'" invisible="frequency_type != 'monthly'"/>
+                                                        <field name="day_of_the_week"
+                                                               invisible="frequency_type != 'monthly'"/>
+                                                        <field name="recurrence_details"
+                                                               invisible="frequency_type != 'monthly'"/>
+                                                    </group>
+
+                                                    <group>
+                                                        <field name="recurrence_details"
+                                                               invisible="frequency_type != 'weekly'"/>
+                                                    </group>
+                                                </group>
+
+                                            </group>
+
+
+                                            <group string="Starts On" invisible="is_recurring == False">
+                                                <field name="starts_on" required="is_recurring == True"/>
+                                            </group>
+
+                                            <group string="End" invisible="is_recurring == False">
+                                                <field name="ends_condition"/>
+                                                <field name="occurrences" required="ends_condition == 'after'" invisible="ends_condition != 'after'"/>
+                                                <field name="ends"
+                                                       required="ends_condition == 'on_date'"
+                                                       invisible="ends_condition == 'after'"/>
+                                            </group>
+                                        </page>
+                                    </notebook>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Recurring Visits">
+                            <field name="recurring_visits_ids" widget="one2many_list" context="{'default_visit_type': 'scheduled'}" readonly="1">
+                                <list>
+                                    <field name="target_entity"/>
+                                    <field name="name"/>
+                                    <field name="inspectors" widget="many2many_tags"/>
+                                    <field name="visit_type"/>
+                                     <field name="end_date"/>
+                                    <field name="location" optional="hide"/>
+                                    <field name="start_date"/>
+                                    <field name="inspection_type_id" widget="many2many_tags"/>
+                                    <field name="created_by_recurrence_rule" readonly="1" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_inspection_plans" model="ir.actions.act_window">
+        <field name="name">Inspection Plans</field>
+        <field name="res_model">inspection.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

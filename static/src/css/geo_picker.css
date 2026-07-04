@@ -1,0 +1,7 @@
+/* اجعل حوار الخريطة فوق أي ويزارد/مودال */
+.o_dialog.modal { z-index: 2005 !important; }
+.o_dialog.modal + .modal-backdrop { z-index: 2000 !important; }
+
+/* ✅ ارتفاع واضح للخريطة عبر class موجود فعلاً في الـDOM */
+.o_dialog .o_geo_picker_map { height: 420px; width: 100%; min-height: 320px; }
+.o_geo_picker_map { height: 420px; width: 100%; min-height: 320px; }

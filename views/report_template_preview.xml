@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <record id="action_visit_report_template" model="ir.actions.act_window">
+            <field name="name">Report Template</field>
+            <field name="res_model">mail.template</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('model_id.model', '=', 'inspection.visit')]</field>
+        </record>
+    </data>
+
+</odoo>

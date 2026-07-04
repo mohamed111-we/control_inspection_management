@@ -1,0 +1,12 @@
+<odoo>
+
+    <record id="action_inspection_visits_manager_review" model="ir.actions.act_window">
+        <field name="name">Inspection Manager Review</field>
+        <field name="res_model">inspection.visit</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('status', '=', 'completed')]</field>
+        <field name="context">{'create': False, 'delete': False}</field>
+    </record>
+
+
+</odoo>

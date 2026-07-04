@@ -1,0 +1,2569 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* control_inspection_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-22 04:45+0000\n"
+"PO-Revision-Date: 2025-09-22 04:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "%(field)s changed from %(old)s to %(new)s"
+msgstr ""
+
+#. module: control_inspection_management
+#: model:ir.actions.report,print_report_name:control_inspection_management.visit_details_report
+msgid "'Visit-%s' % (object.name)"
+msgstr ""
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#, python-format
+msgid "(انقر على الخريطة أو اسحب الدبوس لتغيير الموقع)"
+msgstr ""
+
+#. module: control_inspection_management
+#: model:mail.template,body_html:control_inspection_management.predefined_inspection_visit_report_template1
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n"
+"\n"
+"                    <h2 style=\"color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;\">\n"
+"\n"
+"                        Inspection Visit Report\n"
+"\n"
+"                    </h2>\n"
+"\n"
+"\n"
+"                    <div style=\"background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;\">\n"
+"                        <h2 style=\"color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;\">\n"
+"\n"
+"                            Inspection Visit Details\n"
+"\n"
+"                        </h2>\n"
+"\n"
+"                        <p>\n"
+"                            <strong style=\"color: #2c3e50;\">Title:</strong>\n"
+"                            <t t-out=\"object.name\"></t>\n"
+"                        </p>\n"
+"\n"
+"                        <p>\n"
+"                            <strong style=\"color: #2c3e50;\">Visit Type:</strong>\n"
+"                            <t t-out=\"object.visit_type\"></t>\n"
+"                        </p>\n"
+"\n"
+"                        <p>\n"
+"                            <strong style=\"color: #2c3e50;\">Start Date:</strong>\n"
+"                            <t t-out=\"object.start_date\"></t>\n"
+"                        </p>\n"
+"\n"
+"                        <p>\n"
+"                            <strong style=\"color: #2c3e50;\">End Date:</strong>\n"
+"                            <t t-out=\"object.end_date\"></t>\n"
+"                        </p>\n"
+"\n"
+"                        <p>\n"
+"                            <strong style=\"color: #2c3e50;\">Inspector(s):</strong>\n"
+"                            <t t-out=\"object.inspectors_names\"></t>\n"
+"                        </p>\n"
+"\n"
+"                        <p>\n"
+"                            <strong style=\"color: #2c3e50;\">Target Entity:</strong>\n"
+"                            <t t-out=\"object.target_entity.name\"></t>\n"
+"                        </p>\n"
+"\n"
+"                    </div>\n"
+"\n"
+"\n"
+"                    <h3 style=\"color: #27ae60; background: #e8f5e8; padding: 10px; border-radius: 3px;\">\n"
+"\n"
+"                        📋 Inspection Items\n"
+"\n"
+"                    </h3>\n"
+"\n"
+"                    <table style=\"width: 100%; border-collapse: collapse; margin: 15px 0; background: #f8fff8; border: 1px solid #27ae60;\">\n"
+"\n"
+"                        <thead>\n"
+"\n"
+"                            <tr style=\"background: #27ae60; color: white;\">\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #1e8449;\">Inspection\n"
+"                                    Item\n"
+"                                </th>\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #1e8449;\">Response</th>\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #1e8449;\">Mandatory</th>\n"
+"                                 <th style=\"padding: 12px; text-align: left; border: 1px solid #1e8449;\">Score</th>\n"
+"\n"
+"\n"
+"                            </tr>\n"
+"\n"
+"                        </thead>\n"
+"\n"
+"                        <tbody>\n"
+"\n"
+"                            <t t-foreach=\"object.inspection_item_line_ids\" t-as=\"item\">\n"
+"\n"
+"                                <tr>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #27ae60;\">\n"
+"                                        <strong>\n"
+"                                            <t t-out=\"item.name.name\"></t>\n"
+"                                        </strong>\n"
+"                                    </td>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #27ae60;\">\n"
+"                                        <t t-out=\"item.response\"></t>\n"
+"                                    </td>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #27ae60; text-align: center;\">\n"
+"\n"
+"                                        <t t-if=\"item.is_mandatory\">✅</t>\n"
+"\n"
+"                                        <t t-else=\"\">❌</t>\n"
+"\n"
+"                                    </td>\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #27ae60;\">\n"
+"                                        <t t-out=\"item.score\"></t>\n"
+"                                    </td>\n"
+"\n"
+"                                </tr>\n"
+"\n"
+"                            </t>\n"
+"\n"
+"                        </tbody>\n"
+"\n"
+"                    </table>\n"
+"\n"
+"\n"
+"                    <h3 style=\"color: #e74c3c; background: #fdedec; padding: 10px; border-radius: 3px; margin-top: 30px;\">\n"
+"\n"
+"                        ⚠️ Violations\n"
+"\n"
+"                    </h3>\n"
+"\n"
+"                    <table style=\"width: 100%; border-collapse: collapse; margin: 15px 0; background: #fef5f5; border: 1px solid #e74c3c;\">\n"
+"\n"
+"                        <thead>\n"
+"\n"
+"                            <tr style=\"background: #e74c3c; color: white;\">\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #c0392b;\">Violation Name\n"
+"                                </th>\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #c0392b;\">Status</th>\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #c0392b;\">Date</th>\n"
+"\n"
+"                            </tr>\n"
+"\n"
+"                        </thead>\n"
+"\n"
+"                        <tbody>\n"
+"\n"
+"                            <t t-foreach=\"object.violations_lines\" t-as=\"violation\">\n"
+"\n"
+"                                <tr>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #e74c3c;\">\n"
+"                                        <strong>\n"
+"                                            <t t-out=\"violation.violation_id.name\"></t>\n"
+"                                        </strong>\n"
+"                                    </td>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #e74c3c;\">\n"
+"                                        <t t-out=\"violation.violations_status\"></t>\n"
+"                                    </td>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #e74c3c;\">\n"
+"                                        <t t-out=\"violation.date\"></t>\n"
+"                                    </td>\n"
+"\n"
+"                                </tr>\n"
+"\n"
+"                            </t>\n"
+"\n"
+"                        </tbody>\n"
+"\n"
+"                    </table>\n"
+"\n"
+"\n"
+"                    <h3 style=\"color: #f39c12; background: #fef9e7; padding: 10px; border-radius: 3px; margin-top: 30px;\">\n"
+"\n"
+"                        💰 Penalties\n"
+"\n"
+"                    </h3>\n"
+"\n"
+"                    <table style=\"width: 100%; border-collapse: collapse; margin: 15px 0; background: #fffbf0; border: 1px solid #f39c12;\">\n"
+"\n"
+"                        <thead>\n"
+"\n"
+"                            <tr style=\"background: #f39c12; color: white;\">\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #e67e22;\">Penalty Name\n"
+"                                </th>\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #e67e22;\">Amount</th>\n"
+"\n"
+"                                <th style=\"padding: 12px; text-align: left; border: 1px solid #e67e22;\">Status</th>\n"
+"\n"
+"                            </tr>\n"
+"\n"
+"                        </thead>\n"
+"\n"
+"                        <tbody>\n"
+"\n"
+"                            <t t-foreach=\"object.penalty_lines\" t-as=\"penalty\">\n"
+"\n"
+"                                <tr>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #f39c12;\">\n"
+"                                        <strong>\n"
+"                                            <t t-out=\"penalty.penalties_id.name\"></t>\n"
+"                                        </strong>\n"
+"                                    </td>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #f39c12;\">\n"
+"                                        <t t-out=\"penalty.amount\"></t>\n"
+"                                    </td>\n"
+"\n"
+"                                    <td style=\"padding: 10px; border: 1px solid #f39c12;\">\n"
+"                                        <t t-out=\"penalty.status\"></t>\n"
+"                                    </td>\n"
+"\n"
+"                                </tr>\n"
+"\n"
+"                            </t>\n"
+"\n"
+"                        </tbody>\n"
+"\n"
+"                    </table>\n"
+"\n"
+"                    <div style=\"background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;\">\n"
+"                        <h2 style=\"color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;\">\n"
+"\n"
+"                            Notes\n"
+"\n"
+"                        </h2>\n"
+"\n"
+"                        <p>\n"
+"                            <strong style=\"color: #2c3e50;\">Notes:</strong>\n"
+"                            <t t-out=\"object.notes\"></t>\n"
+"                        </p>\n"
+"                    </div>\n"
+"\n"
+"\n"
+"\n"
+"                    <h3 style=\"color: #3498db; background: #e8f4fd; padding: 10px; border-radius: 3px; margin-top: 30px;\">\n"
+"\n"
+"                        📎 Attachments\n"
+"\n"
+"                    </h3>\n"
+"\n"
+"                    <table style=\"width: 100%; border-collapse: collapse; margin: 15px 0;\">\n"
+"\n"
+"                        <t t-foreach=\"object.attachment_ids\" t-as=\"attachment\">\n"
+"\n"
+"                            <tr>\n"
+"\n"
+"                                <td style=\"padding: 10px; background: #f8f9fa; border-radius: 3px;\">\n"
+"\n"
+"                                    <a t-att-href=\"'/web/content/%s/%s' % (attachment.id, attachment.name)\" t-att-download=\"attachment.name\" style=\"color: #007bff; text-decoration: none; font-weight: bold;\">\n"
+"\n"
+"                                        📄\n"
+"                                        <t t-out=\"attachment.name\"></t>\n"
+"\n"
+"                                    </a>\n"
+"\n"
+"                                    <span style=\"color: #666; font-size: 12px; margin-left: 10px;\">\n"
+"\n"
+"                                        (\n"
+"                                        <t t-out=\"attachment.file_size // 1024\"></t>\n"
+"                                        KB)\n"
+"\n"
+"                                    </span>\n"
+"\n"
+"                                </td>\n"
+"\n"
+"                            </tr>\n"
+"\n"
+"                        </t>\n"
+"\n"
+"                    </table>\n"
+"\n"
+"                </div>\n"
+"\n"
+"            "
+msgstr ""
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "<strong style=\"color: #1a5276; margin-right: 28px;\">End Date:</strong>"
+msgstr "<strong style=\"color: #1a5276; margin-right: 28px;\">تاريخ الانتهاء:</strong>"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "<strong style=\"color: #1a5276; margin-right: 28px;\">Start Date:</strong>"
+msgstr "<strong style=\"color: #1a5276; margin-right: 28px;\">تاريخ البدء:</strong>"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "<strong style=\"color: #1a5276; margin-right: 29px;\">Visit Type:</strong>"
+msgstr "<strong style=\"color: #1a5276; margin-right: 29px;\">نوع الزيارة:</strong>"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "<strong style=\"color: #1a5276; margin-right: 30px;\">Title:</strong>"
+msgstr "<strong style=\"color: #1a5276; margin-right: 30px;\">العنوان:</strong>"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "<strong style=\"color: #1a5276; margin-right: 50px;\">Inspector(s):</strong>"
+msgstr "<strong style=\"color: #1a5276; margin-right: 50px;\">المفتشون:</strong>"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "<strong style=\"color: #1a5276; margin-right: 50px;\">Target Entity:</strong>"
+msgstr "<strong style=\"color: #1a5276; margin-right: 50px;\">الجهة المستهدفة:</strong>"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "<strong style=\"color: #1a5276; margin-right: 52px;\">Notes:</strong>"
+msgstr "<strong style=\"color: #1a5276; margin-right: 52px;\">ملاحظات:</strong>"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "A new item has been added"
+msgstr "تمت إضافة عنصر جديد"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "A new section has been added"
+msgstr "تمت إضافة قسم جديد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_needaction
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_needaction
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_needaction
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_needaction
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_needaction
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspector_search
+msgid "Active"
+msgstr "نشط"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_exception_decoration
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_exception_decoration
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_exception_decoration
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_exception_decoration
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تزيين استثناء النشاط"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_state
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_state
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_state
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_state
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_state
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_type_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_type_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_type_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_type_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_type_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_type_form
+msgid "Add Item"
+msgstr "إضافة عنصر"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_type_form
+msgid "Add a section"
+msgstr "إضافة قسم"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Add your notes about the visit..."
+msgstr "أضف ملاحظاتك حول الزيارة..."
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_plan__visit_type__adhoc
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__visit_type__adhoc
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit_line__visit_type__adhoc
+msgid "Adhoc"
+msgstr "مفاجئة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__amount
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__amount
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__amount
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Amount"
+msgstr "المبلغ"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__apply_scoring
+msgid "Apply Scoring"
+msgstr "تطبيق التقييم"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__asset_serial
+msgid "Asset Serial"
+msgstr "الرقم التسلسلي للمورد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_attachment_count
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_attachment_count
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_attachment_count
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_attachment_count
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_attachment_count
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__attachment_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__attachment_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__attachment_ids
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit_line__attachment_ids
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__attachment_ids
+msgid "Attachments related to this inspection plan"
+msgstr "المرفقات المتعلقة بخطة التفتيش هذه"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__attachment_ids
+msgid "Attachments related to this inspection visit"
+msgstr "المرفقات المتعلقة بهذه الزيارة التفتيشية"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_resource__status__available
+msgid "Available"
+msgstr "متاح"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__category_id
+msgid "Category"
+msgstr "الفئة"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_resource_category_form
+msgid "Category Details"
+msgstr "تفاصيل الفئة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__name
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_resource_category_form
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_resource_category_tree
+msgid "Category Name"
+msgstr "اسم الفئة"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_resource.py:0
+#: code:addons/control_inspection_management/models/resource_category.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_resource.py:0
+#: code:addons/custom_2/control_inspection_management/models/resource_category.py:0
+#, python-format
+msgid "Category Name must not exceed 250 characters."
+msgstr "اسم الفئة لا يجب أن يتجاوز 250 حرفًا."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__change_date
+msgid "Change Date"
+msgstr "تاريخ التغيير"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__change_description
+msgid "Change Description"
+msgstr "وصف التغيير"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__checked_item_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__checked_item_id
+msgid "Checked Item"
+msgstr "البند المفحوص"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__complete_name
+msgid "Complete Category Name"
+msgstr "الاسم الكامل للفئة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_plan__status__completed
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__status__completed
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: control_inspection_management
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspection_configuration
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__corrective_action_description
+msgid "Corrective action description"
+msgstr "وصف الإجراء التصحيحي"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/violations.py:0
+#: code:addons/custom_2/control_inspection_management/models/violations.py:0
+#, python-format
+msgid "Corrective action description must not exceed 1000 characters."
+msgstr "وصف الإجراء التصحيحي لا يجب أن يتجاوز 1000 حرف."
+
+#. module: control_inspection_management
+#: model_terms:ir.actions.act_window,help:control_inspection_management.action_inspection_resource_category
+msgid "Create a new resource category."
+msgstr "إنشاء فئة موارد جديدة."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__create_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__create_uid
+msgid "Created by"
+msgstr "تم الإنشاء بواسطة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__create_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__create_date
+msgid "Created on"
+msgstr "تم الإنشاء في"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_resource__status__damaged
+msgid "Damaged"
+msgstr "تالف"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__date
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__date
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Date"
+msgstr "التاريخ"
+
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Date fields: Invalid format (use YYYY-MM-DD HH:MM:SS)"
+msgstr "حقول التاريخ: صيغة غير صحيحة (استخدم YYYY-MM-DD HH:MM:SS)"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__description
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__description
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__description
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__description
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "Description must not exceed 500 characters."
+msgstr "الوصف لا يجب أن يتجاوز 500 حرف."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__display_name
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__display_type
+msgid "Display Type"
+msgstr "نوع العرض"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__is_manager_editable
+msgid "Editable by Manager"
+msgstr "قابل للتعديل بواسطة المدير"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Email sent to {}"
+msgstr "تم إرسال البريد الإلكتروني إلى {}"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__end_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__end_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__end_date
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "End Date must be after Start Date"
+msgstr "تاريخ الانتهاء يجب أن يكون بعد تاريخ البدء"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_plan.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_plan.py:0
+#, python-format
+msgid "End Date must be greater than or equal to Start Date."
+msgstr "تاريخ الانتهاء يجب أن يكون أكبر من أو يساوي تاريخ البدء."
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "End Visit"
+msgstr "إنهاء الزيارة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__inspection_item_line_ids
+msgid "Examination Items Lines"
+msgstr "سطر بنود الفحص"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_penalties__type__fine
+msgid "Fine"
+msgstr "غرامة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_follower_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_follower_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_follower_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_follower_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_follower_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_partner_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_partner_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_partner_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_partner_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_partner_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__activity_type_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__activity_type_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__activity_type_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__activity_type_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__activity_type_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "رمز أيقونة Font Awesome مثل fa-tasks"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item_line__response__fully_achieved
+msgid "Fully achieved"
+msgstr "تم تحقيقه بالكامل"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__has_message
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__has_message
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__has_message
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__has_message
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__has_message
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__has_message
+msgid "Has Message"
+msgstr "يوجد رسالة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__history_ids
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_type_form
+msgid "History"
+msgstr "السجل"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__how_to_check
+msgid "How to check"
+msgstr "كيفية الفحص"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "How to check must not exceed 500 characters."
+msgstr "كيفية الفحص لا يجب أن تتجاوز 500 حرف."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__id
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_exception_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_exception_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_exception_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_exception_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_exception_icon
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_exception_icon
+msgid "Icon"
+msgstr "أيقونة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__activity_exception_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__activity_exception_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__activity_exception_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__activity_exception_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__activity_exception_icon
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط استثنائي"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__message_needaction
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__message_needaction
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__message_needaction
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__message_needaction
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__message_needaction
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا تم التحديد، الرسائل الجديدة تتطلب انتباهك"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__message_has_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__message_has_sms_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__message_has_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__message_has_sms_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__message_has_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__message_has_sms_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__message_has_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__message_has_sms_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__message_has_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__message_has_sms_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__message_has_error
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا تم التحديد، بعض الرسائل بها خطأ في التسليم"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_resource__status__in_use
+msgid "In Use"
+msgstr "قيد الاستخدام"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_plan__status__in_progress
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__status__in_progress
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspector_search
+msgid "Inactive"
+msgstr "غير نشط"
+
+#. module: control_inspection_management
+#: model:ir.ui.menu,name:control_inspection_management.menu_control_inspection_management
+msgid "Inspection & Supervision"
+msgstr "التفتيش والرقابة"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_history
+msgid "Inspection History"
+msgstr "سجل التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_item
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Inspection Item"
+msgstr "عنصر التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__inspection_items
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__item_ids
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_type_form
+msgid "Inspection Items"
+msgstr بنود الفحص"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_item_line
+msgid "Inspection Items Lines"
+msgstr "سطر عتصر الفحص"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "Inspection Items are required and cannot be empty."
+msgstr "بنود الفحص مطلوبة ولا يمكن أن تكون فارغة"
+
+#. module: control_inspection_management
+#: model:ir.module.category,name:control_inspection_management.module_inspection_management
+msgid "Inspection Management"
+msgstr "إدارة التفتيش"
+
+#. module: control_inspection_management
+#: model:res.groups,name:control_inspection_management.group_inspection_manager
+msgid "Inspection Manager"
+msgstr "مدير التفتيش"
+
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_inspection_visits_manager_review
+msgid "Inspection Manager Review"
+msgstr "مراجعة مدير التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspection_manager_review
+msgid "Inspection Manager review"
+msgstr "مراجعة مدير التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__penalties_id
+msgid "Inspection Penalties"
+msgstr "عقوبات التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_plan
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__plan_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__plan_id
+msgid "Inspection Plan"
+msgstr "خطة التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_inspection_plans
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspection_plans
+msgid "Inspection Plans"
+msgstr "خطط التفتيش"
+
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_resource
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__resource_ids
+#: model:ir.ui.menu,name:control_inspection_management.menu_action_inspection_resource
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.inspection_resource_form_view
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.inspection_resource_tree_view
+msgid "Inspection Resources"
+msgstr "موارد التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_resource_category
+msgid "Inspection Resource Category"
+msgstr "فئة مورد التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_type
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__inspection_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__inspection_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__inspection_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__inspection_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__inspection_type_id
+msgid "Inspection Type"
+msgstr "نوع الفحص"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__inspection_type_name
+msgid "Inspection Type Name"
+msgstr "اسم نوع الفحص"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "Inspection Type Name must not exceed 250 characters."
+msgstr "اسم نوع الفحص يجب ألا يتجاوز 250 حرفًا."
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_inspection_types
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspection_types
+msgid "Inspection Types"
+msgstr "أنواع الفحص"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__violations_id
+msgid "Inspection Violations"
+msgstr "مخالفات التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_visit
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__visit_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__visit_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__visit_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__visit_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__visit_id
+msgid "Inspection Visit"
+msgstr "زيارة تفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_inspection_visit_line
+msgid "Inspection Visit Line"
+msgstr "بند زيارة التفتيش"
+
+#. module: control_inspection_management
+#: model:mail.template,name:control_inspection_management.predefined_inspection_visit_report_template1
+#: model:mail.template,subject:control_inspection_management.predefined_inspection_visit_report_template1
+msgid "Inspection Visit Report"
+msgstr "تقرير زيارة التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_inspection_visits
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspection_visits
+msgid "Inspection Visits"
+msgstr "زيارات التفتيش"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__name
+msgid "Inspection item"
+msgstr "عنصر التفتيش"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Inspection items"
+msgstr "بنود الفحص"
+
+#. module: control_inspection_management
+#: model:res.groups,name:control_inspection_management.group_inspector
+msgid "Inspector"
+msgstr "المفتش"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__department_id
+msgid "Inspector Department"
+msgstr "قسم المفتش"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__name
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspector_search
+msgid "Inspector Name"
+msgstr "اسم المفتش"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspector_search
+msgid "Inspector Search"
+msgstr "بحث المفتش"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_inspectors
+#: model:ir.model,name:control_inspection_management.model_inspection_inspector
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__inspectors
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__inspectors
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspectors
+msgid "Inspectors"
+msgstr "المفتشون"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__inspectors_names
+msgid "Inspectors Names"
+msgstr "أسماء المفتشين"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__is_active
+msgid "Is Active"
+msgstr "نشط"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_is_follower
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_is_follower
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_is_follower
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_is_follower
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_is_follower
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__is_manager
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__parent_is_manager
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__parent_is_manager
+msgid "Is Manager"
+msgstr "مدير"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__is_mandatory
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__is_mandatory
+msgid "Is Mandatory"
+msgstr "إلزامي"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__active
+msgid "Is active"
+msgstr "نشط"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_penalties__status__issued
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__penalties_status__issued
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__penalty_visit_lines__status__issued
+msgid "Issued"
+msgstr "صادرة"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item__display_type__line_item
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item__type__item
+#, python-format
+msgid "Item"
+msgstr "عنصر"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__name
+msgid "Item Name"
+msgstr "اسم العنصر"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__type
+msgid "Item Type"
+msgstr "نوع العنصر"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "KB)"
+msgstr "ك.ب)"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item_line__response__largely_achieved
+msgid "Largely achieved"
+msgstr "متحقق إلى حد كبير"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__write_uid
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__write_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#, python-format
+msgid "Lat:"
+msgstr "خط العرض:"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__latitude
+msgid "Latitude"
+msgstr "خط العرض"
+
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+msgid "Lng:"
+msgstr "خط الطول:"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__location
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__location
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__location
+msgid "Location"
+msgstr "الموقع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__longitude
+msgid "Longitude"
+msgstr "خط الطول"
+
+#. module: control_inspection_management
+#: model:ir.module.category,description:control_inspection_management.module_inspection_management
+msgid "Manage inspection and their phases"
+msgstr "إدارة التفتيش ومراحله"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Mandatory"
+msgstr "إجباري"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_has_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_has_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_has_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_has_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_has_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__required_minimum_score
+msgid "Minimum score percentage required (0-100)"
+msgstr "الحد الأدنى للنسبة المئوية المطلوبة (0-100)"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__my_activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__my_activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__my_activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__my_activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_resource.py:0
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_plan__status__new
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__status__new
+msgid "New"
+msgstr "جديد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_calendar_event_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_calendar_event_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_calendar_event_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_calendar_event_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_calendar_event_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "الحدث التالي في تقويم النشاط"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_date_deadline
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_summary
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_summary
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_summary
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_summary
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_summary
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_type_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_plan.py:0
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+msgid "No location or coordinates to open on the map."
+msgstr "لا يوجد موقع أو إحداثيات لفتحها على الخريطة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+msgid "No report template found. Please select a template in the Inspection Type settings."
+msgstr "لم يتم العثور على قالب التقرير. يرجى اختيار قالب في إعدادات نوع الفحص."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+msgid "No report template is configured for this inspection type and the default template is not found."
+msgstr "لم يتم إعداد قالب تقرير لهذا النوع من التفتيش ولم يتم العثور على القالب الافتراضي."
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item_line__response__not_achieved
+msgid "Not Achieved"
+msgstr "لم يتم تحقيقه"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item_line__response__not_applicable
+msgid "Not Applicable"
+msgstr "غير قابل للتطبيق"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__notes
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_needaction_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_needaction_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_needaction_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_needaction_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_needaction_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_has_error_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_has_error_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_has_error_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_has_error_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_has_error_counter
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__message_needaction_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__message_needaction_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__message_needaction_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__message_needaction_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__message_needaction_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__message_has_error_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__message_has_error_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__message_has_error_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__message_has_error_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__message_has_error_counter
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+msgid "One or more fields contain invalid data. Please review and correct:\n\n"
+msgstr "واحد أو أكثر من الحقول يحتوي على بيانات غير صالحة. يرجى المراجعة والتصحيح:\n\n"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_violations__violations_status__open
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__violations_visit_lines__violations_status__open
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Other information"
+msgstr "معلومات أخرى"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__output_template
+msgid "Output template"
+msgstr "قالب المخرجات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_penalties__status__paid
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__penalties_status__paid
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__penalty_visit_lines__status__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__parent_id
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_resource_category_tree
+msgid "Parent Category"
+msgstr "الفئة الأصل"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__parent_path
+msgid "Parent Path"
+msgstr "مسار الفئة الأصل"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__parent_status
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__parent_status
+msgid "Parent Status"
+msgstr "الحالة الأصلية"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item_line__response__partially_achieved
+msgid "Partially Achieved"
+msgstr "تم تحقيقه جزئيًا"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_penalties
+#: model:ir.model,name:control_inspection_management.model_inspection_penalties
+#: model:ir.ui.menu,name:control_inspection_management.menu_penalties
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Penalties"
+msgstr "الغرامات"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__penalties_status
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__penalties_status
+msgid "Penalties status"
+msgstr "حالة العقوبات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__name
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Penalty Name"
+msgstr "اسم العقوبة"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_penalty_visit_lines
+msgid "Penalty Visit Lines"
+msgstr "سجلات زيارة العقوبة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__amount
+msgid "Penalty amount"
+msgstr "مبلغ العقوبة"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/penalties.py:0
+#: code:addons/custom_2/control_inspection_management/models/penalties.py:0
+#, python-format
+msgid "Penalty description must not exceed 500 characters."
+msgstr "يجب ألا تتجاوز وصف العقوبة 500 حرف."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__status
+#: model:ir.model.fields,help:control_inspection_management.field_penalty_visit_lines__status
+msgid "Penalty status"
+msgstr "حالة العقوبة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__type
+msgid "Penalty type"
+msgstr "نوع العقوبة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__name
+msgid "Plan Name"
+msgstr "اسم الخطة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__planned_visits_ids
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Planned Visits"
+msgstr "الزيارات المخططة"
+
+#. module: control_inspection_management
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspection_plans_visits
+msgid "Plans & Visits"
+msgstr "الخطط والزيارات"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Please fill out the item response for the following mandatory items: {}"
+msgstr "يرجى ملء استجابة العناصر للحقول الإلزامية التالية: {}"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: control_inspection_management
+#: model:ir.actions.report,name:control_inspection_management.visit_details_report
+msgid "Print Visit Details"
+msgstr "طباعة تفاصيل الزيارة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__related_penalties
+msgid "Related Penalties"
+msgstr "العقوبات المرتبطة"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_visit_report_template
+#: model:ir.ui.menu,name:control_inspection_management.menu_report_template
+msgid "Report Template"
+msgstr "قالب التقرير"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Report sent successfully!"
+msgstr "تم إرسال التقرير بنجاح!"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__required_minimum_score
+msgid "Required Minimum Score (%)"
+msgstr "الدرجة الدنيا المطلوبة (%)"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "Required Minimum Score must be between 0% and 100%"
+msgstr "يجب أن تكون الدرجة الدنيا المطلوبة بين 0٪ و100٪"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_violations__violations_status__resolved
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__violations_visit_lines__violations_status__resolved
+msgid "Resolved"
+msgstr "تم الحل"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_inspection_resource_category
+#: model:ir.ui.menu,name:control_inspection_management.menu_inspection_resource_category
+msgid "Resource Categories"
+msgstr "فئات الموارد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__name
+msgid "Resource Name"
+msgstr "اسم المورد"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_inspection_resource
+msgid "Resources"
+msgstr "الموارد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__response
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Response"
+msgstr "الاستجابة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__activity_user_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__activity_user_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__activity_user_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__activity_user_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__activity_user_id
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__message_has_sms_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__message_has_sms_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__message_has_sms_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__message_has_sms_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__message_has_sms_error
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في إرسال رسالة SMS"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_plan__visit_type__scheduled
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__visit_type__scheduled
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit_line__visit_type__scheduled
+msgid "Scheduled"
+msgstr "مجدول"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Score"
+msgstr "الدرجة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__score
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item_line__score
+msgid "Score (%)"
+msgstr "الدرجة (%)"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "Score must be between 0% and 100%"
+msgstr "يجب أن تكون الدرجة بين 0٪ و100٪"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item__display_type__line_section
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_item__type__section
+#, python-format
+msgid "Section"
+msgstr "قسم"
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#, python-format
+msgid "Select From Map"
+msgstr "اختر من الخريطة"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_plan.py:0
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_plan.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#, python-format
+msgid "Select Location"
+msgstr "تحديد الموقع"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Send Email"
+msgstr "إرسال بريد إلكتروني"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_item__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Site"
+msgstr "الموقع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__start_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__start_date
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__start_date
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_plan.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_plan.py:0
+#, python-format
+msgid "Start Date must be greater than or equal to today's date."
+msgstr "يجب أن يكون تاريخ البدء أكبر من أو يساوي تاريخ اليوم."
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Start Visit"
+msgstr "بدء الزيارة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__status
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__status
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__status
+#: model:ir.model.fields,field_description:control_inspection_management.field_penalty_visit_lines__status
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Status"
+msgstr "الحالة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__activity_state
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__activity_state
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__activity_state
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__activity_state
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__activity_state
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة بناءً على الأنشطة\nمتأخر: تاريخ الاستحقاق قد مر\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource_category__child_ids
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_resource_category_form
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_resource_category_tree
+msgid "Sub Categories"
+msgstr "الفئات الفرعية"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__sub_category_id
+msgid "Sub Category"
+msgstr "الفئة الفرعية"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Submit Visit"
+msgstr "إرسال الزيارة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_plan__status__submitted
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__status__submitted
+msgid "Submitted"
+msgstr "تم الإرسال"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Success"
+msgstr "تم بنجاح"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__target_entity
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__target_entity
+msgid "Target Entity Name"
+msgstr "اسم الجهة المستهدفة"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Target Entity: Cannot be empty"
+msgstr "الجهة المستهدفة: لا يمكن أن تكون فارغة"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Target Entity: Name cannot be empty"
+msgstr "الجهة المستهدفة: الاسم لا يمكن أن يكون فارغًا"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Target Entity: Name cannot exceed 250 characters"
+msgstr "الجهة المستهدفة: الاسم لا يمكن أن يتجاوز 250 حرفًا"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Target entity email is required"
+msgstr "البريد الإلكتروني للجهة المستهدفة مطلوب"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "The %(item_type)s: %(name)s %(change_description)s"
+msgstr "%(item_type)s: %(name)s %(change_description)s"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "The 'Title' field cannot be empty."
+msgstr "حقل 'العنوان' لا يمكن أن يكون فارغًا."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid ""
+"The 'Title' field is required. Please ensure the selected partner has a "
+"'Contact Address' filled out."
+msgstr "حقل 'العنوان' مطلوب. يرجى التأكد من أن الشريك المحدد لديه 'عنوان اتصال' مملوء."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/penalties.py:0
+#: code:addons/custom_2/control_inspection_management/models/penalties.py:0
+#, python-format
+msgid ""
+"The Penalty name field cannot exceed 250 characters. Please shorten the "
+"penalty name."
+msgstr "حقل اسم العقوبة لا يمكن أن يتجاوز 250 حرفًا. يرجى تقصير اسم العقوبة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/violations.py:0
+#: code:addons/custom_2/control_inspection_management/models/violations.py:0
+#, python-format
+msgid ""
+"The Violation Name field cannot exceed 250 characters. Please shorten the "
+"Violation Name."
+msgstr "حقل اسم المخالفة لا يمكن أن يتجاوز 250 حرفًا. يرجى تقصير اسم المخالفة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_plan.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_plan.py:0
+#, python-format
+msgid "The description field cannot exceed 500 characters."
+msgstr "حقل الوصف لا يمكن أن يتجاوز 500 حرف."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid ""
+"The email template is not found. Please check the configuration or the "
+"inspection type."
+msgstr "نموذج البريد الإلكتروني غير موجود. يرجى التحقق من الإعداد أو نوع الفحص."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#, python-format
+msgid "The email template is not found. Please check the configuration."
+msgstr "نموذج البريد الإلكتروني غير موجود. يرجى التحقق من الإعدادات."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "The name field cannot exceed 250 characters."
+msgstr "حقل الاسم لا يمكن أن يتجاوز 250 حرفًا."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid ""
+"The penalty being updated is not related to the current violation on this "
+"visit."
+msgstr "العقوبة التي يتم تحديثها غير مرتبطة بالمخالفة الحالية في هذه الزيارة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_plan.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_plan.py:0
+#, python-format
+msgid "The plan name must be unique."
+msgstr "اسم الخطة يجب أن يكون فريدًا."
+
+#. module: control_inspection_management
+#: model:ir.model.constraint,message:control_inspection_management.constraint_inspection_penalties_name_unique
+msgid "The same penalty name already exists. Please use a unique name."
+msgstr "اسم العقوبة موجود مسبقًا. يرجى استخدام اسم فريد."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "The same type name already exists. Please use a unique name."
+msgstr "اسم النوع موجود مسبقًا. يرجى استخدام اسم فريد."
+
+#. module: control_inspection_management
+#: model:ir.model.constraint,message:control_inspection_management.constraint_inspection_violations_name_unique
+msgid "The same violation name already exists. Please use a unique name."
+msgstr "اسم المخالفة موجود مسبقًا. يرجى استخدام اسم فريد."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "The same visit name already exists. Please use a unique name."
+msgstr "اسم الزيارة موجود مسبقًا. يرجى استخدام اسم فريد."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "The total score for the inspection type cannot exceed 100%%."
+msgstr "المجموع الكلي لنقاط نوع الفحص لا يمكن أن يتجاوز 100٪."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "The visit is already in progress."
+msgstr "الزيارة قيد التنفيذ بالفعل."
+
+#. module: control_inspection_management
+#: model_terms:ir.actions.act_window,help:control_inspection_management.action_inspection_resource
+msgid "There is no examples click here to add new Resources."
+msgstr "لا توجد أمثلة، اضغط هنا لإضافة موارد جديدة."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__name
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__name
+msgid "Title"
+msgstr "العنوان"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Title: Cannot be empty"
+msgstr "العنوان: لا يمكن أن يكون فارغًا"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Title: Cannot exceed 250 characters"
+msgstr "العنوان: لا يمكن أن يتجاوز 250 حرفًا"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "Title: Invalid data format"
+msgstr "العنوان: تنسيق بيانات غير صالح"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__total_score
+msgid "Total Scores"
+msgstr "إجمالي النقاط"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_type_form
+msgid "Total number of Item"
+msgstr "إجمالي عدد البنود"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__total_items
+msgid "Total number of Items"
+msgstr "إجمالي عدد البنود"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__type
+msgid "Type"
+msgstr "النوع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__activity_exception_decoration
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__activity_exception_decoration
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__activity_exception_decoration
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__activity_exception_decoration
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__activity_exception_decoration
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع نشاط الاستثناء في السجل"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_resource__status__maintenance
+msgid "Under Maintenance"
+msgstr "قيد الصيانة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_history__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__violation_id
+msgid "Violation"
+msgstr "المخالفة"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/violations.py:0
+#: code:addons/custom_2/control_inspection_management/models/violations.py:0
+#, python-format
+msgid "Violation Description must not exceed 500 characters."
+msgstr "وصف المخالفة لا يجب أن يتجاوز 500 حرف"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__name
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Violation Name"
+msgstr "اسم المخالفة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__violations_status
+#: model:ir.model.fields,field_description:control_inspection_management.field_violations_visit_lines__violations_status
+msgid "Violation Status"
+msgstr "حالة المخالفة"
+
+#. module: control_inspection_management
+#: model:ir.actions.act_window,name:control_inspection_management.action_violations
+#: model:ir.model,name:control_inspection_management.model_inspection_violations
+#: model:ir.ui.menu,name:control_inspection_management.menu_violations
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+msgid "Violations"
+msgstr "المخالفات"
+
+#. module: control_inspection_management
+#: model:ir.model,name:control_inspection_management.model_violations_visit_lines
+msgid "Violations Visit Lines"
+msgstr "سجلات زيارات المخالفات"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_visit_form
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Visit Info"
+msgstr "معلومات الزيارة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__line_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__penalty_lines
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__violations_lines
+msgid "Visit Lines"
+msgstr "سجلات الزيارة"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "Visit Report"
+msgstr "تقرير الزيارة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__status
+msgid "Visit Status"
+msgstr "حالة الزيارة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__visit_type
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__visit_type
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit_line__visit_type
+msgid "Visit Type"
+msgstr "نوع الزيارة"
+
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Visits"
+msgstr "الزيارات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__visits_count
+msgid "Visits Count"
+msgstr "عدد الزيارات"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_penalties__status__waived
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__penalties_status__waived
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__penalty_visit_lines__status__waived
+msgid "Waived"
+msgstr "مُعفى"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_penalties__type__warning
+msgid "Warning"
+msgstr "تحذير"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_inspector__website_message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_penalties__website_message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__website_message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_type__website_message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_violations__website_message_ids
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_inspector__website_message_ids
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_penalties__website_message_ids
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_plan__website_message_ids
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_type__website_message_ids
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_violations__website_message_ids
+#: model:ir.model.fields,help:control_inspection_management.field_inspection_visit__website_message_ids
+msgid "Website communication history"
+msgstr "سجل المراسلات عبر الموقع"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid ""
+"You are not allowed to manually edit the examination items. They are "
+"automatically generated based on the inspection type."
+msgstr "غير مسموح بتعديل عناصر الفحص يدويًا، يتم إنشاؤها تلقائيًا بناءً على نوع الفحص."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid ""
+"You are not allowed to manually modify the penalty. It is automatically "
+"generated based on the violation selected on this visit."
+msgstr "غير مسموح بتعديل العقوبة يدويًا، يتم إنشاؤها تلقائيًا بناءً على المخالفة المحددة في هذه الزيارة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "You cannot change the type of an inspection item."
+msgstr "لا يمكنك تغيير نوع عنصر التفتيش."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "You cannot delete a visit that is not in 'New' status."
+msgstr "لا يمكنك حذف زيارة ليست في حالة 'جديدة'."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "You cannot delete violation lines from a completed or submitted visit."
+msgstr "لا يمكنك حذف خطوط المخالفات من زيارة مكتملة أو مقدمة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "You cannot edit this visit after it has been submitted or completed"
+msgstr "لا يمكنك تعديل هذه الزيارة بعد تقديمها أو اكتمالها."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "You cannot edit this visit after it has been submitted or completed."
+msgstr "لا يمكنك تعديل هذه الزيارة بعد تقديمها أو اكتمالها."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "You cannot restart a completed visit."
+msgstr "لا يمكنك إعادة بدء زيارة مكتملة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid ""
+"Your user account does not have an email address. Please add an email "
+"address to your user profile before sending the email."
+msgstr "حساب المستخدم الخاص بك لا يحتوي على بريد إلكتروني. يرجى إضافة بريد إلكتروني إلى ملفك الشخصي قبل إرسال الرسالة."
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "has been changed"
+msgstr "تم التغيير"
+
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "has been changed from %(old)s to %(new)s"
+msgstr "تم التغيير من %(old)s إلى %(new)s"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "has been deleted"
+msgstr "تم الحذف"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_types.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_types.py:0
+#, python-format
+msgid "has been updated: "
+msgstr "تم التحديث: "
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#, python-format
+msgid "إعادة"
+msgstr "إعادة"
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#, python-format
+msgid "إلغاء"
+msgstr "إلغاء"
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/js/geo_picker.js:0
+#: code:addons/custom_2/control_inspection_management/static/src/js/geo_picker.js:0
+#, python-format
+msgid "تم تعيين الموقع في النموذج."
+msgstr "تم تعيين الموقع في النموذج."
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/js/geo_picker.js:0
+#: code:addons/custom_2/control_inspection_management/static/src/js/geo_picker.js:0
+#, python-format
+msgid "تم حفظ الموقع بنجاح."
+msgstr "تم حفظ الموقع بنجاح."
+
+#. module: control_inspection_management
+#. odoo-javascript
+#: code:addons/control_inspection_management/static/src/xml/geo_picker.xml:0
+#: code:addons/custom_2/control_inspection_management/static/src/xml/geo_picker.xml:0
+#, python-format
+msgid "حفظ الموقع"
+msgstr "حفظ الموقع"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/control_inspection_management/models/inspection_visit1.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit.py:0
+#: code:addons/custom_2/control_inspection_management/models/inspection_visit1.py:0
+#, python-format
+msgid "يرجى ملء التقييم للعناصر الإلزامية التالية: {}"
+msgstr "يرجى ملء التقييم للعناصر الإلزامية التالية: {}"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "⚠️ Violations"
+msgstr "⚠️ المخالفات"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "💰 Penalties"
+msgstr "💰 العقوبات"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "📋 Inspection Items"
+msgstr "📋 عناصر التفتيش"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.visit_details_report_template
+msgid "📎 Attachments"
+msgstr "📎 المرفقات"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_resource.py:0
+#, python-format
+msgid ""
+"You cannot delete this resource because it is linked to the following "
+"inspection types: %s"
+msgstr "لا يمكنك حذف هذا المورد لأنه مرتبط بأنواع الفحص التالية: %s"
+
+#. module: control_inspection_management
+#. odoo-python
+#: code:addons/control_inspection_management/models/inspection_resource.py:0
+#, python-format
+msgid ""
+"You cannot edit this resource because it is linked to the following "
+"inspection types: %s"
+msgstr "لا يمكنك تعديل هذا المورد لأنه مرتبط بأنواع الفحص التالية: %s"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_resource__linked_inspection_types
+msgid "Linked Inspection Types"
+msgstr "أنواع الفحص المرتبطة"
+
+#. module: control_inspection_management
+#: code:addons/control_inspection_management/models/inspection_resource.py:0
+msgid "The resource name '%s' must be unique."
+msgstr "يجب أن يكون اسم المورد '%s' فريدًا."
+
+#. module: control_inspection_management
+#: code:addons/control_inspection_management/models/resource_category.py:0
+msgid "The category name '%s' must be unique."
+msgstr "يجب أن يكون اسم الفئة '%s' فريدًا."
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__is_recurring
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__is_recurring
+msgid "Enable Recurrence"
+msgstr "تفعيل التكرار"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__is_cancel
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__is_cancel
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__is_skip
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__is_skip
+msgid "Skip"
+msgstr "تخطي"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__frequency_type__weekly
+msgid "Weekly"
+msgstr "أسبوعي"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__frequency_type__yearly
+msgid "Yearly"
+msgstr "سنوي"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__frequency_type__monthly
+msgid "Monthly"
+msgstr "شهري"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__frequency_type__daily
+msgid "Daily"
+msgstr "يومي"
+
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Recurrence Rule"
+msgstr "قاعدة التكرار"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__frequency_type
+msgid "Frequency"
+msgstr "التكرار"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__interval
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__interval
+msgid "Interval"
+msgstr "عدد التكرار"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__recurrence_details
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Recurrence Details"
+msgstr "تفاصيل التكرار"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__starts_on
+msgid "Starts On"
+msgstr "تاريخ البدء"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__ends
+msgid "Ends"
+msgstr "تاريخ النهاية"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__ends_condition
+msgid "Ends"
+msgstr "شرط النهاية"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__ends_condition__after
+msgid "After"
+msgstr "بعد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__occurrences
+msgid "Occurrences"
+msgstr "حدوث"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__recurrence_details__wednesday
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__recurrence_details__tuesday
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__recurrence_details__thursday
+msgid "Thursday"
+msgstr "الخميس"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__recurrence_details__sunday
+msgid "Sunday"
+msgstr "الأحد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__recurrence_details__saturday
+msgid "Saturday"
+msgstr "السبت"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__recurrence_details__monday
+msgid "Monday"
+msgstr "الاثنين"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__recurrence_details__friday
+msgid "Friday"
+msgstr "الجمعة"
+
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__ends_condition__on_date
+msgid "On a specific date"
+msgstr "في تاريخ محدد"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__starts_on
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Starts On"
+msgstr "تاريخ البدء"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "End"
+msgstr "انتهاء"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__day_of_the_month
+msgid "Day of the month"
+msgstr "يوم من الشهر"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__day_of_the_week
+msgid "Day of the week"
+msgstr "يوم من الأسبوع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__day_of_the_week__fifth
+msgid "Fifth"
+msgstr "الخامس"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__day_of_the_week__first
+msgid "First"
+msgstr "الأول"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__day_of_the_week__fourth
+msgid "Fourth"
+msgstr "الرابع"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__day_of_the_week__last
+msgid "Last"
+msgstr "الأخير"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__day_of_the_week__second
+msgid "Second"
+msgstr "الثاني"
+
+#. module: control_inspection_management
+#: model:ir.model.fields.selection,name:control_inspection_management.selection__inspection_visit__day_of_the_week__third
+msgid "Third"
+msgstr "الثالث"
+
+#. module: control_inspection_management
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Recurrence Rule Configuration"
+msgstr "إعداد قاعدة التكرار"
+
+#. module: control_inspection_management
+#: model:ir.actions.server,name:control_inspection_management.ir_cron_recurring_inspection_visits_1_ir_actions_server
+#: model:ir.actions.server,name:control_inspection_management.ir_cron_recurring_inspection_visits_ir_actions_server
+msgid "Recurring Inspection Visits Creator"
+msgstr "منشئ زيارات التفتيش المتكررة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__recurring_visits_ids
+#: model_terms:ir.ui.view,arch_db:control_inspection_management.view_inspection_plan_form
+msgid "Recurring Visits"
+msgstr "الزيارات المتكررة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_plan__recurring_visits_count
+msgid "Recurring Visits Count"
+msgstr " عدد الزيارات المتكررة"
+
+#. module: control_inspection_management
+#: model:ir.model.fields,field_description:control_inspection_management.field_inspection_visit__created_by_recurrence_rule
+msgid "Created by Recurrence Rule"
+msgstr "تم إنشاؤه بواسطة قاعدة التكرار"

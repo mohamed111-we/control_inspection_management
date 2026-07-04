@@ -1,0 +1,40 @@
+<odoo>
+    <data>
+
+        <record id="view_penalties_list" model="ir.ui.view">
+            <field name="name">inspection.penalties.list</field>
+            <field name="model">inspection.penalties</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="type"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_penalties_form" model="ir.ui.view">
+            <field name="name">inspection.penalties.form</field>
+            <field name="model">inspection.penalties</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description" required="1"/>
+                            <field name="type" widget="radio"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_penalties" model="ir.actions.act_window">
+            <field name="name">Penalties</field>
+            <field name="res_model">inspection.penalties</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>
+

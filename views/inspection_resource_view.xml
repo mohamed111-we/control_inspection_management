@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="inspection_resource_form_view" model="ir.ui.view">
+            <field name="name">inspection.resource.form</field>
+            <field name="model">inspection.resource</field>
+            <field name="arch" type="xml">
+                <form string="Inspection Resource">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="asset_serial"/>
+                            <h1>
+                                <field name="asset_serial" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="status"/>
+                                <field name="linked_inspection_types" widget="many2many_tags" invisible="1"/>
+                                <field name="is_manager_editable" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="category_id" options="{'no_create': True}"/>
+                                <field name="sub_category_id" options="{'no_create': True}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="inspection_resource_list_view" model="ir.ui.view">
+            <field name="name">inspection.resource.list</field>
+            <field name="model">inspection.resource</field>
+            <field name="arch" type="xml">
+                <list string="Inspection Resource">
+                    <field name="name"/>
+                    <field name="asset_serial"/>
+                    <field name="category_id"/>
+                    <field name="sub_category_id"/>
+                    <field name="status"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_inspection_resource" model="ir.actions.act_window">
+            <field name="name">Resources</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">inspection.resource</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Resources.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

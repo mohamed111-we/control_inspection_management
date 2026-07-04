@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="visit_details_report" model="ir.actions.report">
+        <field name="name">Print Visit Details</field>
+        <field name="model">inspection.visit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">control_inspection_management.visit_details_report_template</field>
+        <field name="report_file">control_inspection_management.visit_details_report_template</field>
+        <field name="binding_model_id" ref="model_inspection_visit"/>
+        <field name="print_report_name">'Visit-%s' % (object.name)</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="visit_details_report_template">
+        <t t-call="web.html_container">
+            <t t-set="rtl" t-value="docs and docs[0].env.lang == 'ar_001'"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; padding: 25px; border: 2px solid #2c3e50;"
+                         t-att-style="'direction: %s;' % ('rtl' if rtl else 'ltr')">
+                        <h2 style="color: #1a5276; border-bottom: 2px solid #3498db; padding-bottom: 10px; text-align:center;">
+                            Visit Report
+                        </h2>
+
+                        <br/>
+                        <br/>
+                        <br/>
+
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px;">
+                            <h3 style="color: #1a5276; padding-bottom: 10px; text-align:center;">
+                                Visit Info
+                            </h3>
+
+                            <p>
+                                <strong style="color: #1a5276; margin-right: 30px;">Title:</strong>
+                                <span style="color:#2c3e50;">
+                                    <t t-out="doc.name"/>
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong style="color: #1a5276; margin-right: 29px;">Visit Type:</strong>
+                                <span style="color:#2c3e50;">
+                                    <t t-out="dict(doc._fields['visit_type']._description_selection(doc.env)).get(doc.visit_type)"/>
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong style="color: #1a5276; margin-right: 28px;">Start Date:</strong>
+                                <span style="color:#2c3e50;">
+                                    <t t-out="doc.start_date"/>
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong style="color: #1a5276; margin-right: 28px;">End Date:</strong>
+                                <span style="color:#2c3e50;">
+                                    <t t-out="doc.end_date"/>
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong style="color: #1a5276; margin-right: 50px;">Inspector(s):</strong>
+                                <span style="color:#2c3e50;">
+                                    <t t-out="doc.inspectors_names"/>
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong style="color: #1a5276; margin-right: 50px;">Target Entity:</strong>
+                                <span style="color:#2c3e50;">
+                                    <t t-out="doc.target_entity.name"/>
+                                </span>
+                            </p>
+                        </div>
+
+                        <h3 style="color: #27ae60; padding: 10px; border-radius: 3px; margin-right: 50%;">
+                            📋 Inspection Items
+                        </h3>
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0; background: #f8fff8; border: 1px solid #27ae60;">
+                            <thead>
+                                <tr style="background: #27ae60; color: white;">
+                                    <th style="padding: 12px; border: 1px solid #1e8449;">Inspection Item</th>
+                                    <th style="padding: 12px; border: 1px solid #1e8449;">Response</th>
+                                    <th style="padding: 12px; border: 1px solid #1e8449;">Mandatory</th>
+                                    <th style="padding: 12px; border: 1px solid #1e8449;">Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.inspection_item_line_ids" t-as="item">
+                                    <tr>
+                                        <td style="padding: 10px; border: 1px solid #27ae60; color:#1a5276;">
+                                            <strong>
+                                                <t t-out="item.name.name"/>
+                                            </strong>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #27ae60; color:#2c3e50;">
+                                            <t t-out="dict(item._fields['response']._description_selection(doc.env)).get(item.response)"/>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #27ae60; text-align: center; color:#2c3e50;">
+                                            <t t-if="item.is_mandatory">✅</t>
+                                            <t t-else="">❌</t>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #27ae60; color:#2c3e50;">
+                                            <t t-out="item.score"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <h3 style="color: #e74c3c; padding: 10px; border-radius: 3px; margin-top: 30px; margin-right: 50%;">
+                            ⚠️ Violations
+                        </h3>
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0; background: #fef5f5; border: 1px solid #e74c3c;">
+                            <thead>
+                                <tr style="background: #e74c3c; color: white;">
+                                    <th style="padding: 12px; border: 1px solid #c0392b;">Violation Name</th>
+                                    <th style="padding: 12px; border: 1px solid #c0392b;">Status</th>
+                                    <th style="padding: 12px; border: 1px solid #c0392b;">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.violations_lines" t-as="violation">
+                                    <tr>
+                                        <td style="padding: 10px; border: 1px solid #e74c3c; color:#1a5276;">
+                                            <strong>
+                                                <t t-out="violation.violation_id.name"/>
+                                            </strong>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #e74c3c; color:#2c3e50;">
+                                            <t t-out="dict(violation._fields['violations_status']._description_selection(doc.env)).get(violation.violations_status)"/>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #e74c3c; color:#2c3e50;">
+                                            <t t-out="violation.date"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <h3 style="color: #f39c12; padding: 10px; border-radius: 3px; margin-top: 30px; margin-right: 50%;">
+                            💰 Penalties
+                        </h3>
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0; background: #fffbf0; border: 1px solid #f39c12;">
+                            <thead>
+                                <tr style="background: #f39c12; color: white;">
+                                    <th style="padding: 12px; border: 1px solid #e67e22;">Penalty Name</th>
+                                    <th style="padding: 12px; border: 1px solid #e67e22;">Amount</th>
+                                    <th style="padding: 12px; border: 1px solid #e67e22;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.penalty_lines" t-as="penalty">
+                                    <tr>
+                                        <td style="padding: 10px; border: 1px solid #f39c12; color:#1a5276;">
+                                            <strong>
+                                                <t t-out="penalty.penalties_id.name"/>
+                                            </strong>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #f39c12; color:#2c3e50;">
+                                            <t t-out="penalty.amount"/>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #f39c12; color:#2c3e50;">
+                                            <t t-out="dict(penalty._fields['status']._description_selection(doc.env)).get(penalty.status)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div style="padding: 15px; border-radius: 5px; margin-bottom: 20px; margin-top: 20px; background: #f8f9fa; ">
+                            <h2 style="color: #1a5276; padding-bottom: 10px; margin-right: 50%;">
+                                Notes
+                            </h2>
+                            <p>
+                                <strong style="color: #1a5276; margin-right: 52px;">Notes:</strong>
+                                <span style="color:#2c3e50; background-color: #f9e79f; padding: 5px; border-radius: 3px;">
+                                    <t t-out="doc.notes"/>
+                                </span>
+                            </p>
+                        </div>
+
+
+                        <h3 style="color: #3498db; padding: 10px; border-radius: 3px; margin-top: 30px; margin-right: 50%;">
+                            📎 Attachments
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                            <t t-foreach="doc.attachment_ids" t-as="attachment">
+                                <tr>
+                                    <td style="padding: 10px; background: #f8f9fa; border: 1px solid #d6eaf8; border-radius: 3px;">
+                                        <a t-att-href="'/web/content/%s/%s' % (attachment.id, attachment.name)"
+                                           t-att-download="attachment.name"
+                                           style="color: #1a5276; text-decoration: none; font-weight: bold;">
+                                            📄
+                                            <t t-out="attachment.name"/>
+                                        </a>
+                                        <span style="color: #7f8c8d; font-size: 12px; margin-left: 10px;">
+                                            (
+                                            <t t-out="attachment.file_size // 1024"/>
+                                            KB)
+                                        </span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </table>
+
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

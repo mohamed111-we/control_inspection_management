@@ -1,0 +1,94 @@
+<odoo>
+    <data>
+
+        <record id="view_inspection_type_list" model="ir.ui.view">
+            <field name="name">inspection.type.tree</field>
+            <field name="model">inspection.type</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="inspection_type_name"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_inspection_type_form" model="ir.ui.view">
+            <field name="name">inspection.type.form</field>
+            <field name="model">inspection.type</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="inspection_type_name" readonly="status == 'submitted'"/>
+                                <field name="description" readonly="status == 'submitted'"/>
+                            </group>
+                            <group>
+                                <field name="apply_scoring" readonly="status == 'submitted'"/>
+                                <field name="required_minimum_score" invisible="apply_scoring == False" required="required_minimum_score == True" readonly="status == 'submitted'"/>
+                            </group>
+                            <group>
+                                <field name="output_template" readonly="status == 'submitted'"/>
+                                <field name="active" readonly="status == 'submitted'"/>
+                            </group>
+                            <group>
+                                <field name="resource_ids" widget="many2many_tags" readonly="status == 'submitted'"/>
+                            </group>
+                            <group>
+                                <field name="status" readonly="status == 'submitted'"/>
+                            </group>
+
+                        </group>
+                        <notebook>
+                            <page string="Inspection Items">
+                                <field name="inspection_items" widget="section_and_note_one2many" mode="list" required="1">
+                                    <list editable="bottom">
+                                        <control>
+                                            <create name="add_item_control" string="Add Item" context="{'default_display_type': 'line_item'}"/>
+                                            <create name="add_section_control" string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                        </control>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="name" decoration-bf="display_type == 'line_section'"/>
+                                        <field name="how_to_check" invisible="display_type == 'line_section'"/>
+                                        <field name="is_mandatory" invisible="display_type == 'line_section'"/>
+                                        <field name="score" invisible="display_type == 'line_section'"/>
+                                        <field name="display_type" column_invisible="1"/>
+                                    </list>
+                                </field>
+                                <group class="oe_subtotal_footer_separator oe_right">
+                                    <field name="total_items" readonly="1" string="Total number of Item"/>
+                                </group>
+                            </page>
+                            <page string="History">
+                                <field name="history_ids" readonly="1">
+                                    <list>
+                                        <field name="user_id"/>
+                                        <field name="change_date"/>
+                                        <field name="change_description"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_inspection_type_search" model="ir.ui.view">
+            <field name="name">inspection.type.search</field>
+            <field name="model">inspection.type</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="inspection_type_name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_inspection_types" model="ir.actions.act_window">
+            <field name="name">Inspection Types</field>
+            <field name="res_model">inspection.type</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

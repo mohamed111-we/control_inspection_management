@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <!-- محتوى الـDialog -->
+  <t t-name="control_inspection_management.GeoPickerDialog">
+    <div class="o_geo_picker">
+      <div t-ref="map" class="o_geo_picker_map" style="height:420px;"></div>
+
+      <div class="o_geo_picker_info" style="margin-top:8px; display:flex; gap:12px; flex-wrap:wrap;">
+        <div>Lat: <t t-esc="state.lat"/></div>
+        <div>Lng: <t t-esc="state.lng"/></div>
+        <div style="opacity:.7;">(انقر على الخريطة أو اسحب الدبوس لتغيير الموقع)</div>
+      </div>
+
+      <!-- الأزرار داخل القالب -->
+      <div class="o_geo_picker_actions" style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" t-on-click="onCancel">إلغاء</button>
+        <button type="button" class="btn btn-primary" t-on-click="onSave">
+          <t t-esc="labels.save"/>
+        </button>
+      </div>
+    </div>
+  </t>
+
+  <!-- ودجت الحقل -->
+  <t t-name="control_inspection_management.GeoPickField">
+    <div class="o_geo_pick_field" style="display:flex; align-items:center; gap:8px;">
+      <a role="button" class="oe_link" t-on-click="openPicker">
+        <i class="fa fa-map-marker"/> Select From Map
+      </a>
+      <span t-if="props.value" style="opacity:.7;"><t t-esc="props.value"/></span>
+    </div>
+  </t>
+
+  <t t-name="control_inspection_management.GeoPickInline">
+    <div class="o_geo_picker_inline">
+      <div class="o_geo_picker_map" t-ref="map" style="height:420px;"></div>
+
+      <div class="o_geo_picker_info" style="margin-top:8px; display:flex; gap:12px; flex-wrap:wrap;">
+        <div>Lat: <t t-esc="state.lat"/></div>
+        <div>Lng: <t t-esc="state.lng"/></div>
+        <div style="opacity:.7;">(انقر على الخريطة أو اسحب الدبوس لتغيير الموقع)</div>
+      </div>
+
+      <div class="o_geo_picker_actions" style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" t-on-click="onResetInline">إعادة</button>
+        <button type="button" class="btn btn-primary" t-on-click="onSaveInline">حفظ الموقع</button>
+      </div>
+    </div>
+  </t>
+
+</templates>
+
